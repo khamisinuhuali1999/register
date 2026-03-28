@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="theme-color" content="#667eea">
+    <title>Smart Student System - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .login-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .login-card h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-card p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 12px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        /* Main App Styles (Same as before but hidden initially) */
+        .main-app {
+            display: none;
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            border-radius: 0;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 20px 30px 20px;
+            border-radius: 0 0 30px 30px;
+            color: white;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .app-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .app-header h1 i {
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .app-header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .stats-scroll {
+            padding: 0 15px;
+            margin-top: -20px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid-mobile {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-item h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .stat-item p {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px 20px 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            border-radius: 25px 25px 0 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px 15px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            color: #999;
+        }
+
+        .nav-item i {
+            font-size: 22px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+            background: rgba(102,126,234,0.1);
+        }
+
+        .content-area {
+            padding: 0 15px 80px 15px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-mobile {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #667eea;
+            padding-left: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        .btn-mobile {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-mobile:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f56565 0%, #ed64a6 100%);
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            color: #667eea;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin: 2px;
+            font-weight: 500;
+        }
+
+        .remove-course-btn {
+            background: none;
+            border: none;
+            color: #f56565;
+            cursor: pointer;
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .icon-btn-mobile {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon-btn-mobile.sms {
+            background: #d1fae5;
+            color: #10b981;
+        }
+
+        .icon-btn-mobile.remove {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .icon-btn-mobile.add {
+            background: #dbeafe;
+            color: #3b82f6;
+        }
+
+        .modal-mobile {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-mobile.show {
+            display: flex;
+        }
+
+        .modal-content-mobile {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 400px;
+            width: 100%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-mobile {
+            position: fixed;
+            top: 20px;
+            left: 15px;
+            right: 15px;
+            max-width: 470px;
+            margin: 0 auto;
+            padding: 15px;
+            border-radius: 15px;
+            display: none;
+            z-index: 1100;
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .alert-mobile.show {
+            display: block;
+        }
+
+        .alert-mobile.success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .alert-mobile.error {
+            background: #f56565;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .mobile-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .mobile-table th,
+        .mobile-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="login-card">
+            <div class="login-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Karibu!</h2>
+            <p>Ingia kwenye mfumo wa usajili wa wanafunzi</p>
+            
+            <div id="login-error" class="error-message">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Username au password si sahihi</span>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Weka username" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Weka password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Ingia
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div id="main-app" class="main-app">
+        <div class="app-header">
+            <h1>
+                <i class="fas fa-graduation-cap"></i>
+                Smart Student
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Toka
+                </button>
+            </h1>
+            <p>Mfumo wa Usajili na Malipo</p>
+        </div>
+
+        <div class="stats-scroll">
+            <div class="stats-grid-mobile">
+                <div class="stat-item">
+                    <i class="fas fa-book"></i>
+                    <h4 id="stat-courses">0</h4>
+                    <p>Kozi</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h4 id="stat-students">0</h4>
+                    <p>Wanafunzi</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h4 id="stat-revenue">0</h4>
+                    <p>Mapato</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-check-circle"></i>
+                    <h4 id="stat-payments">0</h4>
+                    <p>Malipo</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div id="courses-section" class="section active">
+                <div class="card-mobile">
+                    <div class="card-title">
+                        <i class="fas fa-plus-circle"></i>
+                        Ongeza Kozi Mpya
+                    </div>
+                    <form id="course-form">
+                        <div class="form-group">
+                            <label>Jina la Kozi</label>
+                            <input type="text" id="course-name" required placeholder="Mfano: Programming">
+                        </div>
+                        <div class="form-group">
+                            <label>Ada (TZS)</label>
+                            <input type="number" id="course-fee" required placeholder="Mfano: 150000">
+                        </div>
+                        <div class="form-group">
+                            <label>Maelezo</label>
+                            <textarea id="course-description" rows="2" placeholder="Maelezo ya kozi..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-mobile">
+                            <i class="fas fa-save"></i> Hifadhi Kozi
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-mobile">
+                    <div class="card-title">
+                        <i class="fas fa-list"></i>
+                        Orodha ya Kozi
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="mobile-table">
+                            <thead>
+                                <tr><th>Kozi</th><th>Ada</th><th>Vitendo</th>
+                            </thead>
+                            <tbody id="courses-list-mobile"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="students-section" class="section">
+                <div class="card-mobile">
+                    <div class="card-title">
+                        <i class="fas fa-user-plus"></i>
+                        Sajili Mwanafunzi
+                    </div>
+                    <form id="student-form">
+                        <div class="form-group">
+                            <label>Jina Kamili</label>
+                            <input type="text" id="student-name" required placeholder="Jina la mwanafunzi">
+                        </div>
+                        <div class="form-group">
+                            <label>Namba ya Simu</label>
+                            <input type="tel" id="student-phone" required placeholder="0712345678">
+                        </div>
+                        <div class="form-group">
+                            <label>Barua pepe</label>
+                            <input type="email" id="student-email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Anwani</label>
+                            <input type="text" id="student-address" placeholder="Anwani">
+                        </div>
+                        <button type="submit" class="btn-mobile">
+                            <i class="fas fa-save"></i> Sajili
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-mobile">
+                    <div class="card-title">
+                        <i class="fas fa-users"></i>
+                        Wanafunzi Wote
+                    </div>
+                    <div id="students-list-mobile"></div>
+                </div>
+            </div>
+
+            <div id="payments-section" class="section">
+                <div class="card-mobile">
+                    <div class="card-title">
+                        <i class="fas fa-receipt"></i>
+                        Rekodi Malipo
+                    </div>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label>Mwanafunzi</label>
+                            <select id="payment-student" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kozi</label>
+                            <select id="payment-course" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kiasi (TZS)</label>
+                            <input type="number" id="payment-amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Njia ya Malipo</label>
+                            <select id="payment-method">
+                                <option value="M-Pesa">M-Pesa</option>
+                                <option value="Airtel Money">Airtel Money</option>
+                                <option value="Cash">Cash</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-mobile btn-success">
+                            <i class="fas fa-check-circle"></i> Rekodi & Tuma SMS
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-mobile">
+                    <div class="card-title">
+                        <i class="fas fa-history"></i>
+                        Historia ya Malipo
+                    </div>
+                    <div id="payments-list-mobile"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('courses')">
+                <i class="fas fa-book"></i>
+                <span>Kozi</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('students')">
+                <i class="fas fa-users"></i>
+                <span>Wanafunzi</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('payments')">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Malipo</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="add-course-modal" class="modal-mobile">
+        <div class="modal-content-mobile">
+            <h3 style="margin-bottom: 15px;"><i class="fas fa-plus-circle"></i> Ongeza Kozi</h3>
+            <div class="form-group">
+                <label>Mwanafunzi</label>
+                <input type="text" id="modal-student-name" disabled>
+            </div>
+            <div class="form-group">
+                <label>Chagua Kozi</label>
+                <select id="modal-course-select"></select>
+            </div>
+            <button class="btn-mobile" onclick="addCourseToStudent()" style="margin-bottom: 10px;">Ongeza</button>
+            <button class="btn-mobile btn-danger" onclick="closeModal()">Funga</button>
+        </div>
+    </div>
+
+    <div id="alert-mobile" class="alert-mobile"></div>
+
+    <script>
+        // Credentials
+        const VALID_USERNAME = "khamis";
+        const VALID_PASSWORD = "khamis";
+
+        // Data storage
+        let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+        let students = JSON.parse(localStorage.getItem('students') || '[]');
+        let payments = JSON.parse(localStorage.getItem('payments') || '[]');
+        let studentCourses = JSON.parse(localStorage.getItem('studentCourses') || '{}');
+
+        let currentStudentId = null;
+
+        // Login Function
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if(username === VALID_USERNAME && password === VALID_PASSWORD) {
+                // Successful login
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                document.body.style.padding = '0';
+                document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%)';
+                init();
+            } else {
+                // Show error
+                const errorDiv = document.getElementById('login-error');
+                errorDiv.classList.add('show');
+                setTimeout(() => {
+                    errorDiv.classList.remove('show');
+                }, 3000);
+            }
+        });
+
+        // Logout Function
+        function logout() {
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('main-app').style.display = 'none';
+            document.body.style.padding = '20px';
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert-mobile');
+            alert.className = `alert-mobile ${type} show`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${tab}-section`).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.nav-item').classList.add('active');
+            
+            updateStatsDisplay();
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('stat-courses').textContent = courses.length;
+            document.getElementById('stat-students').textContent = students.length;
+            const totalRevenue = payments.reduce((sum, p) => sum + p.amount, 0);
+            if(totalRevenue >= 1000000) {
+                document.getElementById('stat-revenue').textContent = (totalRevenue/1000000).toFixed(1)+'M';
+            } else if(totalRevenue >= 1000) {
+                document.getElementById('stat-revenue').textContent = (totalRevenue/1000).toFixed(0)+'K';
+            } else {
+                document.getElementById('stat-revenue').textContent = totalRevenue;
+            }
+            document.getElementById('stat-payments').textContent = payments.length;
+        }
+
+        // Course Management
+        document.getElementById('course-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const course = {
+                id: Date.now(),
+                name: document.getElementById('course-name').value,
+                fee: parseInt(document.getElementById('course-fee').value),
+                description: document.getElementById('course-description').value
+            };
+            courses.push(course);
+            localStorage.setItem('courses', JSON.stringify(courses));
+            renderCourses();
+            renderStudents();
+            updateDropdowns();
+            updateStatsDisplay();
+            showAlert('Kozi imeongezwa!', 'success');
+            e.target.reset();
+        });
+
+        function renderCourses() {
+            const tbody = document.getElementById('courses-list-mobile');
+            if(courses.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="empty-state"><i class="fas fa-folder-open"></i><br>Hakuna kozi bado</td></tr>';
+                return;
+            }
+            tbody.innerHTML = courses.map(course => `
+                <tr>
+                    <td><strong>${course.name}</strong><br><small>${course.description || ''}</small></td>
+                    <td>TZS ${course.fee.toLocaleString()}</td>
+                    <td class="action-buttons-mobile">
+                        <button class="icon-btn-mobile add" onclick="editCourse(${course.id})"><i class="fas fa-edit"></i></button>
+                        <button class="icon-btn-mobile remove" onclick="deleteCourse(${course.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editCourse(id) {
+            const course = courses.find(c => c.id === id);
+            if(course) {
+                document.getElementById('course-name').value = course.name;
+                document.getElementById('course-fee').value = course.fee;
+                document.getElementById('course-description').value = course.description;
+                deleteCourse(id);
+                showAlert('Badilisha na uhifadhi', 'info');
+            }
+        }
+
+        function deleteCourse(id) {
+            if(confirm('Futa kozi hii?')) {
+                courses = courses.filter(c => c.id !== id);
+                localStorage.setItem('courses', JSON.stringify(courses));
+                renderCourses();
+                renderStudents();
+                updateDropdowns();
+                updateStatsDisplay();
+                showAlert('Kozi imefutwa', 'success');
+            }
+        }
+
+        // Student Management
+        document.getElementById('student-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const student = {
+                id: Date.now(),
+                name: document.getElementById('student-name').value,
+                phone: document.getElementById('student-phone').value,
+                email: document.getElementById('student-email').value,
+                address: document.getElementById('student-address').value,
+                registeredDate: new Date().toISOString()
+            };
+            students.push(student);
+            localStorage.setItem('students', JSON.stringify(students));
+            studentCourses[student.id] = [];
+            localStorage.setItem('studentCourses', JSON.stringify(studentCourses));
+            renderStudents();
+            updateDropdowns();
+            updateStatsDisplay();
+            showAlert('Mwanafunzi amesajiliwa!', 'success');
+            e.target.reset();
+        });
+
+        function renderStudents() {
+            const container = document.getElementById('students-list-mobile');
+            if(students.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-users-slash"></i><br>Hakuna wanafunzi bado</div>';
+                return;
+            }
+            container.innerHTML = students.map(student => `
+                <div class="card-mobile" style="margin-bottom: 15px; padding: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <div>
+                            <strong style="font-size: 16px;">${student.name}</strong><br>
+                            <small><i class="fas fa-phone"></i> ${student.phone}</small><br>
+                            <small><i class="fas fa-envelope"></i> ${student.email || '-'}</small>
+                        </div>
+                        <button class="icon-btn-mobile remove" onclick="deleteStudent(${student.id})">
+                            <i class="fas fa-trash"></i> Futa
+                        </button>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <small style="font-weight: 600;">Kozi zilizosajiliwa:</small>
+                            <button class="icon-btn-mobile add btn-small" onclick="openAddCourseModal(${student.id})">
+                                <i class="fas fa-plus"></i> Ongeza
+                            </button>
+                        </div>
+                        <div id="courses-${student.id}">
+                            ${getStudentCoursesList(student.id)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStudentCoursesList(studentId) {
+            const studentCourseIds = studentCourses[studentId] || [];
+            if(studentCourseIds.length === 0) return '<small style="color: #999;">Hakuna kozi</small>';
+            
+            return studentCourseIds.map(courseId => {
+                const course = courses.find(c => c.id === courseId);
+                if(course) {
+                    return `<div class="course-badge">
+                        ${course.name} (TZS ${course.fee.toLocaleString()})
+                        <button class="remove-course-btn" onclick="removeCourseFromStudent(${studentId}, ${courseId})">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    </div>`;
+                }
+                return '';
+            }).join('');
+        }
+
+        function removeCourseFromStudent(studentId, courseId) {
+            if(confirm('Futa kozi hii kwa mwanafunzi huyu?')) {
+                if(studentCourses[studentId]) {
+                    studentCourses[studentId] = studentCourses[studentId].filter(id => id !== courseId);
+                    localStorage.setItem('studentCourses', JSON.stringify(studentCourses));
+                    renderStudents();
+                    showAlert('Kozi imefutwa kwa mwanafunzi!', 'success');
+                }
+            }
+        }
+
+        function openAddCourseModal(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if(student) {
+                currentStudentId = studentId;
+                document.getElementById('modal-student-name').value = student.name;
+                const select = document.getElementById('modal-course-select');
+                const enrolledCourses = studentCourses[studentId] || [];
+                const availableCourses = courses.filter(c => !enrolledCourses.includes(c.id));
+                
+                if(availableCourses.length === 0) {
+                    showAlert('Mwanafunzi ameshasajiliwa kwenye kozi zote!', 'info');
+                    return;
+                }
+                
+                select.innerHTML = availableCourses.map(course => `
+                    <option value="${course.id}">${course.name} - TZS ${course.fee.toLocaleString()}</option>
+                `).join('');
+                document.getElementById('add-course-modal').classList.add('show');
+            }
+        }
+
+        function addCourseToStudent() {
+            const courseId = parseInt(document.getElementById('modal-course-select').value);
+            if(!studentCourses[currentStudentId]) {
+                studentCourses[currentStudentId] = [];
+            }
+            if(!studentCourses[currentStudentId].includes(courseId)) {
+                studentCourses[currentStudentId].push(courseId);
+                localStorage.setItem('studentCourses', JSON.stringify(studentCourses));
+                renderStudents();
+                showAlert('Kozi imeongezwa!', 'success');
+            }
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('add-course-modal').classList.remove('show');
+        }
+
+        function deleteStudent(id) {
+            if(confirm('Futa mwanafunzi huyu?')) {
+                students = students.filter(s => s.id !== id);
+                delete studentCourses[id];
+                localStorage.setItem('students', JSON.stringify(students));
+                localStorage.setItem('studentCourses', JSON.stringify(studentCourses));
+                renderStudents();
+                updateDropdowns();
+                updateStatsDisplay();
+                showAlert('Mwanafunzi amefutwa!', 'success');
+            }
+        }
+
+        // Payment Management with SMS
+        function openSMSApp(phoneNumber, studentName, courseName, amount) {
+            let cleanPhone = phoneNumber.toString().replace(/\s/g, '');
+            if (!cleanPhone.startsWith('0') && !cleanPhone.startsWith('+')) {
+                cleanPhone = '0' + cleanPhone;
+            }
+            const message = `Habari ${studentName}, malipo yako ya TZS ${amount.toLocaleString()} kwa kozi ya ${courseName} yamepokelewa. Asante! - Smart System`;
+            window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(message)}`;
+            showAlert(`SMS inafunguliwa kwa ${cleanPhone}...`, 'success');
+        }
+
+        document.getElementById('payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const studentId = parseInt(document.getElementById('payment-student').value);
+            const courseId = parseInt(document.getElementById('payment-course').value);
+            const amount = parseInt(document.getElementById('payment-amount').value);
+            const method = document.getElementById('payment-method').value;
+            
+            const student = students.find(s => s.id === studentId);
+            const course = courses.find(c => c.id === courseId);
+            
+            if(student && course) {
+                const payment = {
+                    id: Date.now(),
+                    studentId,
+                    studentName: student.name,
+                    courseId,
+                    courseName: course.name,
+                    amount,
+                    method,
+                    date: new Date().toISOString(),
+                    phone: student.phone
+                };
+                payments.push(payment);
+                localStorage.setItem('payments', JSON.stringify(payments));
+                renderPayments();
+                updateStatsDisplay();
+                openSMSApp(student.phone, student.name, course.name, amount);
+                showAlert('Malipo yamerekodiwa!', 'success');
+                e.target.reset();
+                updateDropdowns();
+            } else {
+                showAlert('Chagua mwanafunzi na kozi sahihi', 'error');
+            }
+        });
+
+        function resendSMS(paymentId) {
+            const payment = payments.find(p => p.id === paymentId);
+            if(payment) {
+                openSMSApp(payment.phone, payment.studentName, payment.courseName, payment.amount);
+            }
+        }
+
+        function renderPayments() {
+            const container = document.getElementById('payments-list-mobile');
+            if(payments.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-receipt"></i><br>Hakuna malipo bado</div>';
+                return;
+            }
+            container.innerHTML = payments.map(payment => `
+                <div class="card-mobile" style="margin-bottom: 10px; padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <strong>${payment.studentName}</strong><br>
+                            <small>${payment.courseName}</small><br>
+                            <small><i class="fas fa-money-bill"></i> TZS ${payment.amount.toLocaleString()}</small><br>
+                            <small><i class="fas fa-calendar"></i> ${new Date(payment.date).toLocaleDateString('sw-TZ')}</small>
+                        </div>
+                        <button class="icon-btn-mobile sms" onclick="resendSMS(${payment.id})">
+                            <i class="fas fa-envelope"></i> SMS
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateDropdowns() {
+            const studentSelect = document.getElementById('payment-student');
+            const courseSelect = document.getElementById('payment-course');
+            
+            studentSelect.innerHTML = '<option value="">Chagua Mwanafunzi</option>' + 
+                students.map(s => `<option value="${s.id}">${s.name} - ${s.phone}</option>`).join('');
+            
+            courseSelect.innerHTML = '<option value="">Chagua Kozi</option>' + 
+                courses.map(c => `<option value="${c.id}">${c.name} - TZS ${c.fee.toLocaleString()}</option>`).join('');
+        }
+
+        function init() {
+            renderCourses();
+            renderStudents();
+            renderPayments();
+            updateDropdowns();
+            updateStatsDisplay();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('add-course-modal');
+            if(event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Check if user is already logged in (optional - can be removed)
+        // By default, show login page first
+    </script>
+</body>
+</html>
